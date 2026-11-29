@@ -3,6 +3,9 @@
 This project looks at how a growing share of renewable electricity relates to wholesale electricity prices in Great
 Britain. It then uses a simple **merit-order** model to project prices to 2040 under three scenarios.
 
+> 📘 **New to the topic?** [EXPLAINED.md](EXPLAINED.md) explains the project in plain language: the idea, every term,
+> the results, and answers to the questions people usually ask.
+
 ## 🔍 Overview
 
 Wind and solar have almost no running cost. When they generate, they push more expensive fossil-fuel plants out of the
