@@ -3,6 +3,9 @@
 This project looks at how a growing share of renewable electricity relates to wholesale electricity prices in Great
 Britain. It then uses a simple **merit-order** model to project prices to 2040 under three scenarios.
 
+> 📘 **New to the topic?** [EXPLAINED.md](EXPLAINED.md) explains the project in plain language: the idea, every term,
+> the results, and answers to the questions people usually ask.
+
 ## 🔍 Overview
 
 Wind and solar have almost no running cost. When they generate, they push more expensive fossil-fuel plants out of the
@@ -20,8 +23,9 @@ The notebook:
 Renewable_Energy_Impact/
 ├── Electrcity_dataset.csv     # yearly data, 2010–2024
 ├── electricty_market.ipynb    # analysis and projections
-├── make_charts.py             # draws the charts below, with the notebook's model
+├── make_charts.py             # draws the charts below, with the notebook's model and plotting code
 ├── charts/                    # the charts used in this README
+├── EXPLAINED.md               # the project in plain language
 └── README.md
 ```
 
@@ -59,13 +63,17 @@ Each scenario has its own 2040 target and its own sensitivity α: see Results, s
 
 ## 📈 Results
 
+The charts are drawn with the notebook's own plotting code (see How to run).
+
 ### 1. What happened from 2010 to 2023
 
-![Renewables' share of generation and the average wholesale price, 2010–2023](charts/history.png)
+![Historical Renewable Penetration (2010–2023)](charts/history_renewables.png)
 
-- **Renewables (top panel)** rose in most years, from 6.9% in 2010 to 46.4% in 2023. The two small dips were in 2016
-  and 2021.
-- **Prices (bottom panel)** stayed between about £37 and £58/MWh until 2020, while renewables kept growing.
+- **Renewables** rose in most years, from 6.9% in 2010 to 46.4% in 2023. The two small dips were in 2016 and 2021.
+
+![Historical Wholesale Electricity Prices (2010–2023)](charts/history_prices.png)
+
+- **Prices** stayed between about £37 and £58/MWh until 2020, while renewables kept growing.
 - **Then gas prices surged.** The price jumped to £127.47 in 2021 and £211.84 in 2022, then fell back to £97.30 in 2023.
 
 Gas prices, not renewables, drove the biggest moves in this period. So the history alone can't measure how much
@@ -73,7 +81,7 @@ renewables lower prices, and the model's sensitivities are assumptions (see Limi
 
 ### 2. The three scenarios
 
-![The renewables share in each scenario, 2025–2040](charts/scenario_renewables.png)
+![Renewable Penetration Scenarios (2025–2040)](charts/scenario_renewables.png)
 
 Every scenario starts from 2023's share (46.4%) in 2025 and rises in a straight line to its 2040 target:
 
@@ -85,7 +93,7 @@ Every scenario starts from 2023's share (46.4%) in 2025 and rises in a straight 
 
 ### 3. What the model projects
 
-![Projected wholesale prices for each scenario, 2025–2040](charts/price_projections.png)
+![Projected Wholesale Electricity Prices (2025–2040)](charts/price_projections.png)
 
 | Year | High (£/MWh) | Moderate (£/MWh) | Low (£/MWh) |
 |---|---|---|---|
@@ -94,14 +102,14 @@ Every scenario starts from 2023's share (46.4%) in 2025 and rises in a straight 
 | 2035 | 40.68 | 71.03 | 94.99 |
 | 2040 | 26.31 | 60.69 | 93.86 |
 
-- **High renewables (blue line, circles).** Renewables grow fastest, and each point has the strongest effect, so the
+- **High renewables (blue line).** Renewables grow fastest, and each point has the strongest effect, so the
   price falls about 8% a year. The curve is steep at first and then flattens. A fixed share of a smaller price is fewer
   pounds: it falls £34.38 from 2025 to 2030, but only £14.37 from 2035 to 2040. By 2040 it reaches **£26.31/MWh, 73%
   below the baseline**.
-- **Moderate (orange line, squares).** The price falls about 3% a year, almost in a straight line: £83.13 in 2030 and
+- **Moderate (orange line).** The price falls about 3% a year, almost in a straight line: £83.13 in 2030 and
   £71.03 in 2035. By 2040 it reaches **£60.69/MWh, about 38% below the baseline**.
-- **Low (green line, triangles).** Renewables barely grow (from 46.4% to 50%), so the price stays close to the baseline
-  line all the way. By 2040 it reaches **£93.86/MWh, only 3.5% below**.
+- **Low (green line).** Renewables barely grow (from 46.4% to 50%), so the price stays close to its starting
+  £97.30 all the way. By 2040 it reaches **£93.86/MWh, only 3.5% below**.
 
 **Reading the charts together.** The gap between the lines comes from two things: how far renewables grow (chart 2),
 and how strongly each scenario says prices respond (α). Both are largest in the High scenario. If High used Moderate's
@@ -130,8 +138,9 @@ jupyter notebook electricty_market.ipynb
 The notebook reads `Electrcity_dataset.csv` from its own folder.
 
 To redraw the charts in `charts/`, run `python make_charts.py` from the same folder. It uses the notebook's data,
-baseline, scenarios and formula, and prints the 2025, 2030, 2035 and 2040 prices so you can compare them with the
-notebook.
+baseline, scenarios, formula and plotting code. It prints the 2025, 2030, 2035 and 2040 prices so you can compare them
+with the notebook. The history charts' titles give the years actually plotted (2010–2023); the notebook's own titles
+say 2011–2024.
 
 **Note on "Run All":** in section 6, the first cell stops with an `IndexError`, because 2024 has no renewables share.
 Select the next cell, then choose **Run → Run Selected Cell and All Below**. The later cells set the baseline to 2023
