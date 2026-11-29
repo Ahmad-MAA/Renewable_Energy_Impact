@@ -108,9 +108,12 @@ the project isolates **one** effect, more renewables, and asks what it alone cou
 
 ### What happened from 2010 to 2023
 
-![History](charts/history.png)
+![Renewables' share, 2010–2023](charts/history_renewables.png)
 
 - Renewables grew from **6.9%** to **46.4%** of Britain's electricity.
+
+![Wholesale prices, 2010–2023](charts/history_prices.png)
+
 - Until 2020, prices stayed between about **£37 and £58/MWh**.
 - Then the **gas crisis** hit: **£127.47** in 2021, **£211.84** in 2022, back to **£97.30** in 2023.
 
@@ -120,7 +123,10 @@ much renewables lower prices. That is why the model's sensitivities are assumpti
 ### The three futures
 
 ![Scenarios](charts/scenario_renewables.png)
+
 ![Projected prices](charts/price_projections.png)
+
+In both charts, **blue** is High, **orange** is Moderate and **green** is Low.
 
 | Scenario | 2030 | 2035 | 2040 | Change from £97.30 | Per kWh in 2040 |
 |---|---|---|---|---|---|
